@@ -1,5 +1,5 @@
 # Runs the kit's checks on GitHub's own machine (the owner's PC blocks pandas).
-# No API keys are used here, so the data, backtest and gate steps are reported as SKIPPED.
+# Without the ALPACA_API_KEY / ALPACA_SECRET_KEY repo secrets, the data, backtest and gate steps are SKIPPED.
 # Results are saved to the `remote-check-results` branch. Nothing here trades or changes kit code.
 name: remote-checks
 
@@ -22,7 +22,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run the kit's checks (tests, demo, alpaca-py names)
+      - name: Run the kit's checks (tests, demo, alpaca-py names; real data, backtest and gates when keys are set)
+        # Paper keys come from the repo's Actions secrets (GitHub masks them in logs). They are only used to
+        # download market data; nothing in this run places, changes or cancels an order.
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_PAPER_TRADE: "true"
         run: python scripts/remote_checks.py
 
       - name: Show the summary on the run page
