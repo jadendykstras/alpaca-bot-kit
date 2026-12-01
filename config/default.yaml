@@ -1,0 +1,89 @@
+# alpacabot default config. Every key is validated; unknown keys are rejected.
+# Paper only. Long-only, no margin. Only US stocks/ETFs (futures symbols are rejected).
+# Numbers are starting points (priors), not tuned values. The curriculum gates decide what survives.
+# Change risk.*, execution.* and allocations only by human-approved commit.
+
+mode: paper                      # the only supported value
+
+universe:
+  core: [SPY, QQQ, IWM, EFA, EEM, VNQ, IEF, TLT, GLD, DBC]
+  groups:                        # used by risk.group_caps
+    equity: [SPY, QQQ, IWM, EFA, EEM, VNQ]
+    bonds: [IEF, TLT]
+    real_assets: [GLD, DBC]
+  benchmark: SPY                 # regime label and reports
+
+data:
+  dir: data/daily                # one CSV per symbol: date,open,high,low,close,volume
+  intraday_dir: data/intraday
+  feed: sip                      # decisions need full-market (SIP) bars, not IEX-only
+  adjustment: all                # split- and dividend-adjusted
+  max_staleness_days: 4
+  max_gap_weekdays: 3
+  max_abs_daily_return_warn: 0.25
+  max_abs_daily_return_error: 0.40
+
+regime:
+  sma: 200
+  vol_window: 20
+  vol_stressed: 0.30
+
+strategies:
+  trend_core:                    # the core sleeve (M3)
+    enabled: true
+    lookbacks: [63, 126, 252]    # ~3, 6, 12 months of trading days
+    sma_filter: 200              # null to disable the SMA test
+    vol_window: 63
+    rebalance: weekly            # weekly | monthly
+  rsi2:                          # experimental satellite (M6). Off until its gate passes.
+    enabled: false
+    symbols: [SPY, QQQ]
+    allocation: 0.20
+    max_positions: 2
+    entry_rsi: 5.0
+    trend_sma: 200
+    exit_sma: 5
+    max_hold_days: 10
+    disaster_atr_mult: 3.0
+    atr_window: 14
+  intraday_momentum:             # experimental satellite (M7). Backtest-only in v0.1.
+    enabled: false
+    symbol: SPY
+    allocation: 0.20
+    median_window: 60
+    allow_short: false
+
+risk:
+  max_gross: 1.0                 # no margin
+  max_weight_per_symbol: 0.25
+  group_caps: {equity: 0.60, bonds: 0.50, real_assets: 0.30}
+  target_vol: 0.10               # scale down only
+  cov_window: 63
+  drawdown_throttle: 0.10        # halve risk at a 10% drawdown
+  throttle_mult: 0.5
+  drawdown_kill: 0.20            # flatten and stop at 20%; human reset only
+  daily_loss_limit: 0.02         # no new risk after a 2% down day
+  allow_short: false
+
+execution:
+  order_style: day_market        # day_market: submit after 09:35 ET | moo: whole shares, before 09:28 ET
+  fractional: true               # fractional orders must be time_in_force=day on Alpaca
+  rebalance_band: 0.02           # skip changes smaller than 2% of equity
+  min_trade_notional: 10.0
+  gap_guard: 0.03                # skip a buy if price moved >3% since the plan
+
+costs:                           # backtest cost model; check alpaca.markets/disclosures for current fee rates
+  slippage_bps: 5.0              # per side; Alpaca paper fills have none, live fills do
+  sec_fee_per_million: 30.0      # conservative placeholder
+  taf_per_share: 0.000166
+  taf_cap: 8.30
+  cat_per_share: 0.000046
+
+backtest:
+  initial_equity: 10000.0
+  oos_fraction: 0.30             # last 30% of history is out-of-sample; never tune on it
+  warmup_days: 260
+
+paths:
+  state_dir: state
+  reports_dir: reports

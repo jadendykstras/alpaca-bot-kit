@@ -1,0 +1,15 @@
+{
+  "_note": "Copy to state/curriculum_progress.json. Only the human operator sets passed=true. Agents may read this file but must never write to it.",
+  "modules": {
+    "M0": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M1": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M2": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M3": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M4": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M5": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M6": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M7": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M8": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null},
+    "M9": {"passed": false, "passed_on": null, "evidence": [], "reviewer": null}
+  }
+}
