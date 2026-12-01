@@ -1,0 +1,40 @@
+# Runs the kit's checks on GitHub's own machine (the owner's PC blocks pandas).
+# No API keys are used here, so the data, backtest and gate steps are reported as SKIPPED.
+# Results are saved to the `remote-check-results` branch. Nothing here trades or changes kit code.
+name: remote-checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run the kit's checks (tests, demo, alpaca-py names)
+        run: python scripts/remote_checks.py
+
+      - name: Show the summary on the run page
+        if: always()
+        run: cat results/SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save results to the remote-check-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B remote-check-results
+          git add -f results
+          git commit -m "Remote check results for ${GITHUB_SHA::7}" || echo "nothing to commit"
+          git push -f origin remote-check-results
