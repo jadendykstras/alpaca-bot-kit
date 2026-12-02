@@ -1,5 +1,8 @@
 # Crypto ideas, written down before testing (2026-12-01)
 
+> **Status: ON HOLD (owner's decision, 2026-12-01).** Rule F, idea A and idea B all failed their gates. Nothing in
+> this folder trades or runs on a schedule. 60 crypto variants have been tried so far; any future idea counts on top.
+
 Rule F (Jax's 20-day breakout) failed its gate on 2021-2026 Alpaca data (see `crypto-test-results`).
 These two replacement ideas, their numbers and the pass rules are fixed HERE, before any result is seen.
 Nothing below changes after the results come back. Lessons from rule F that shaped them:
