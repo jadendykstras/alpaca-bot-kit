@@ -1,0 +1,44 @@
+# Crypto track: downloads daily crypto bars (Alpaca crypto data needs no keys), runs the tests and the
+# breakout backtest, and saves everything to the `crypto-test-results` branch. Nothing here trades.
+name: crypto-test
+
+on:
+  push:
+    branches: [main]
+    paths: ["crypto_track/**", "tests/test_crypto_breakout.py", ".github/workflows/crypto-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: python -m pip install -q -r requirements.txt alpaca-py
+
+      - name: Tests, data, backtest
+        run: |
+          mkdir -p results
+          python -m pytest -q tests/test_crypto_breakout.py 2>&1 | tee results/01_tests.txt
+          python -m crypto_track.fetch 2>&1 | tee results/02_fetch.txt
+          python -m crypto_track.evaluate 2>&1 | tee results/03_evaluate.txt
+          cp reports/crypto_breakout_report.md results/ || true
+
+      - name: Save results to the crypto-test-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B crypto-test-results
+          git add -f results
+          git commit -m "Crypto test results for ${GITHUB_SHA::7}" || echo "nothing to commit"
+          git push -f origin crypto-test-results
