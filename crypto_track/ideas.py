@@ -48,7 +48,7 @@ def panel(bars: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def _rebalance_rows(index: pd.DatetimeIndex, ready: pd.Series) -> np.ndarray:
-    return (index.weekday == REBALANCE_WEEKDAY) & ready.to_numpy()
+    return (index.day_of_week == REBALANCE_WEEKDAY) & ready.to_numpy()
 
 
 def targets_trend(C: pd.DataFrame, p: TrendParams = TrendParams()) -> pd.DataFrame:

@@ -39,7 +39,7 @@ def test_trades_only_after_sundays():
     O, C = panel(make(seed=2, drift={s: 0.003 for s in MAJORS}))
     res = run(O, C, targets_momentum(C))
     traded = res.turnover[res.turnover > 1e-12].index
-    assert len(traded) > 0 and set(traded.weekday) == {0}  # Monday opens
+    assert len(traded) > 0 and set(traded.day_of_week) == {0}  # Monday opens
 
 
 def test_weights_are_long_only_and_never_levered():
