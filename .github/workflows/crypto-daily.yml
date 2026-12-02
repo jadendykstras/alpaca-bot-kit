@@ -10,8 +10,12 @@
 name: crypto-daily
 
 on:
+  # 00:05 UTC is a busy time for GitHub's scheduler, so there are backups. The kit trades a daily bar only once
+  # (state/last_run.json), so a backup run after a successful one sends nothing new.
   schedule:
-    - cron: "5 0 * * *"
+    - cron: "7 0 * * *"
+    - cron: "37 1 * * *"
+    - cron: "19 3 * * *"
   workflow_dispatch:
 
 permissions:
