@@ -1,5 +1,9 @@
 # All-day and overnight bots, written down before testing (2026-12-01)
 
+> **Result (2026-12-01): all four FAILED and are shelved.** OOS average net per trade: U1 (kit M7) -0.12% (t -10.4),
+> U2 -0.02% (t -1.2), N1 -0.10% (t -4.1), N2 -0.10% (t -2.0). U2 and N1 made a little before costs (+0.02% to
+> +0.03% a trade), but costs of 0.04% to 0.10% a round trip took more than that. See the `daytrade-test-results` branch.
+
 The owner wants bots that trade through the US day and bots that trade the overnight hours while Asian and European
 markets are open. Every design, number and pass rule below is fixed here BEFORE any result is seen, and nothing
 changes after. Paper only, long only (like the kit), and no leverage: each bot uses at most the money it is given.
