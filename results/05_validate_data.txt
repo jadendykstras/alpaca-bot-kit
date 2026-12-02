@@ -1,0 +1,4 @@
+$ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m alpacabot.cli validate-data
+
+OK | last bars: {'SPY': '2026-12-02', 'QQQ': '2026-12-02', 'IWM': '2026-12-02', 'EFA': '2026-12-02', 'EEM': '2026-12-02', 'VNQ': '2026-12-02', 'IEF': '2026-12-02', 'TLT': '2026-12-02', 'GLD': '2026-12-02', 'DBC': '2026-12-02'}
+

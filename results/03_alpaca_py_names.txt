@@ -1,0 +1,29 @@
+alpaca-py version: 0.45.0
+OK   TradingClient(paper=...) parameter
+OK   TradingClient.get_account
+OK   TradingClient.get_all_positions
+OK   TradingClient.get_asset
+OK   TradingClient.get_clock
+OK   TradingClient.submit_order
+OK   TradingClient.get_order_by_client_id
+OK   submit_order(order_data=...)
+OK   OrderSide.BUY/SELL
+OK   TimeInForce.DAY/OPG
+OK   MarketOrderRequest.symbol
+OK   MarketOrderRequest.qty
+OK   MarketOrderRequest.side
+OK   MarketOrderRequest.time_in_force
+OK   MarketOrderRequest.client_order_id
+OK   StockHistoricalDataClient.get_stock_bars
+OK   StockBarsRequest.symbol_or_symbols
+OK   StockBarsRequest.timeframe
+OK   StockBarsRequest.start
+OK   StockBarsRequest.end
+OK   StockBarsRequest.adjustment
+OK   StockBarsRequest.feed
+OK   TimeFrame.Day/Minute
+OK   Adjustment.ALL
+OK   DataFeed.SIP
+OK   BarSet.df
+OK   AlpacaPaperBroker(paper=False) refuses
+OK   ALPACA_PAPER_TRADE=false refuses

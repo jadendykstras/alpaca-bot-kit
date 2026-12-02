@@ -1,0 +1,6 @@
+$ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m alpacabot.cli gates
+
+M3 Trend core: suggested PASS
+M6 RSI(2) satellite: suggested FAIL
+report: reports/gates_report.md  (only a human can mark a module passed)
+

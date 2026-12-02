@@ -1,0 +1,7 @@
+$ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m alpacabot.cli demo
+
+A random walks: avg gross +0.45%/yr, avg net +0.33%/yr over 8 seeds
+B trends      : mean annual return +5.38%, Sharpe 0.84
+C intraday    : no effect gross/trade -0.00003 net t=-8.17; planted effect net t=8.76
+report: reports/demo_report.md
+

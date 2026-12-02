@@ -1,0 +1,32 @@
+$ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m pytest -q
+
+.......................................F................................ [ 49%]
+........................................................................ [ 98%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_live_needs_env_var ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x707a40804790>
+
+    def test_live_needs_env_var(monkeypatch):
+        monkeypatch.delenv("ALLOW_LIVE_TRADING", raising=False)
+        cfg = with_overrides(Config(), {"live": {"mode": "live"}})
+        with pytest.raises(LiveTradingBlocked):
+>           AlpacaClient(cfg.live, key="k", secret="s")
+
+/home/runner/work/alpaca-bot-kit/alpaca-bot-kit/alpaca_crypto_kit/tests/test_trader.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alpacacrypto.alpaca_client.AlpacaClient object at 0x707a407c4bd0>
+live = LiveConfig(mode='live', paper_url='https://paper-api.alpaca.markets', live_url='https://api.alpaca.markets', data_url=...rder_usd=10.0, capital_fraction=1.0, state_dir='state', history_csv='data/coinbase_daily.csv.gz', refresh_history=True)
+key = 'k', secret = 's', session = None
+
+    def __init__(self, live: LiveConfig, key: str | None = None, secret: str | None = None, session=None):
+>       import requests
+E       ModuleNotFoundError: No module named 'requests'
+
+/home/runner/work/alpaca-bot-kit/alpaca-bot-kit/alpaca_crypto_kit/alpacacrypto/alpaca_client.py:51: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED alpaca_crypto_kit/tests/test_trader.py::test_live_needs_env_var - ModuleNotFoundError: No module named 'requests'
+1 failed, 145 passed in 25.16s
+
