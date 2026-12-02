@@ -2,8 +2,8 @@
 # Runs crypto_ops/roles.py: Analyst (signal) -> Risk officer (plan, GO/NO-GO) -> Trader (trade once, only on GO
 # and only when CRYPTO_TRADING is "on") -> Reporter (status + journal).
 #
-# CRYPTO_TRADING is "off" until the owner OKs the first trade: until then this is a daily dry run that sends nothing.
-# Turning it on is a one-line change below, made only with the owner's OK. Paper only: never --live, never --force.
+# CRYPTO_TRADING was turned "on" with the owner's OK (2026-12-02). Setting it back to "off" makes this a dry run
+# that sends nothing. Paper only: never --live, never --force.
 #
 # The kit's state/ (risk_state.json, last_run.json, journal.jsonl, KILL_SWITCH if any) and the daily notes are kept on
 # the `crypto-state` branch. A KILL_SWITCH file is restored and saved like everything else, never deleted.
@@ -49,7 +49,7 @@ jobs:
         env:
           ALPACA_API_KEY_ID: ${{ secrets.CRYPTO_ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.CRYPTO_ALPACA_API_SECRET_KEY }}
-          CRYPTO_TRADING: "off"     # owner's OK needed before this becomes "on"
+          CRYPTO_TRADING: "on"      # turned on with the owner's OK in chat, 2026-12-02 (paper account only)
         run: python -m crypto_ops.roles
 
       - name: Show the daily note on the run page
