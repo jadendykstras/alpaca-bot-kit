@@ -1,0 +1,3 @@
+A: BTC/ETH trend with a volatility cap: OOS CAGR 13.2%, Sharpe 0.62, max DD 26.3%; suggested FAIL
+B: dual momentum, top 2 of 7 coins: OOS CAGR -28.5%, Sharpe -0.40, max DD 62.4%; suggested FAIL
+report: /home/runner/work/alpaca-bot-kit/alpaca-bot-kit/reports/crypto_ideas_report.md

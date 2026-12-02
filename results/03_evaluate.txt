@@ -1,0 +1,2 @@
+OOS from 2025-03-23: CAGR 6.7%, Sharpe 0.36, max DD 26.7%; gate suggested FAIL
+report: /home/runner/work/alpaca-bot-kit/alpaca-bot-kit/reports/crypto_breakout_report.md

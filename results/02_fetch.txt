@@ -1,0 +1,7 @@
+BTC/USD: 2161 days, 2021-01-01 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
+ETH/USD: 2161 days, 2021-01-01 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
+SOL/USD: 1743 days, 2021-01-01 to 2026-12-01, missing days 418, bad rows 0, duplicate days 0
+XRP/USD: 1066 days, 2024-01-01 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
+AVAX/USD: 1840 days, 2021-11-18 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
+LINK/USD: 2161 days, 2021-01-01 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
+LTC/USD: 2161 days, 2021-01-01 to 2026-12-01, missing days 0, bad rows 0, duplicate days 0
