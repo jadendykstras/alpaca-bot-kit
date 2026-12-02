@@ -1,0 +1,59 @@
+# Two-engine crypto trend strategy for Alpaca. Every value here is the tested default.
+# Change one thing at a time, re-run `python -m alpacacrypto.cli research`, and compare.
+
+signal:
+  # Engine 1 (breakout): nine Donchian models (Zarattini, Pagani & Barbon 2025).
+  lookbacks: [5, 10, 20, 30, 60, 90, 150, 250, 360]
+  # Engine 2 (momentum vote): the trend core from crypto_bot_kit.
+  momentum_lookbacks: [14, 28, 56, 112]
+  momentum_entry: 0.5        # long when 3 of 4 returns are up
+  momentum_exit: 0.0         # flat when 2 of 4 or fewer are up
+  breakout_share: 0.5        # combined score = 50% breakout + 50% momentum
+  min_tradable_days_365: 350 # a coin needs ~a year of trading history
+
+sizing:
+  target_vol: 0.50           # RISK DIAL. 0.25 = calmer (worst drop ~15%), 0.75 = wilder (~36%)
+  vol_window: 90
+  max_position_multiplier: 2.0
+  max_weight: 0.50           # max share of the bot's money in one coin
+  max_gross: 1.0             # never more than 100% invested (Alpaca crypto has no margin)
+  min_slots: 1
+
+universe:
+  core: [BTC, ETH]
+  core_risk_share: 1.0       # satellite OFF. To try altcoins: 0.67 here and top_k: 8
+  top_k: 0
+  min_dollar_volume: 1000000
+  liquidity_window: 30
+  refresh: monthly
+  btc_gate: true             # satellite coins only while BTC is trending
+  btc_gate_level: 0.5
+
+costs:                       # used by the backtest
+  fee_rate: 0.0025           # Alpaca tier-1 taker fee
+  slippage_rate: 0.0005
+
+rebalance:
+  band_abs: 0.01             # skip resizes smaller than 1% of equity...
+  band_rel: 0.25             # ...or 25% of the target, whichever is larger
+  min_weight: 0.005
+  fill: next_open
+
+risk:
+  kill_switch_drawdown: 0.30 # sell everything and stop buying until a human deletes state/KILL_SWITCH
+  daily_loss_halt: 0.06      # no new buys after a 6% drop within one UTC day
+  stale_data_hours: 30
+  max_order_usd: 50000
+  max_daily_turnover: 1.0
+  max_single_day_move: 0.60
+
+live:
+  mode: paper                # "live" also needs ALLOW_LIVE_TRADING=yes and the --live flag
+  order_style: marketable_limit
+  limit_slippage_bps: 40
+  max_spread_bps: 80
+  min_order_usd: 10
+  capital_fraction: 1.0      # share of the Alpaca account this bot may use (see README)
+  state_dir: state
+  history_csv: data/coinbase_daily.csv.gz
+  refresh_history: true

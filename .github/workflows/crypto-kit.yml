@@ -1,0 +1,62 @@
+# alpaca_crypto_kit checks (CLAUDE_CODE_PROMPT 2.md steps 2, 3 and 5) on GitHub, because the owner's PC blocks pandas.
+#   tests -> refresh Coinbase data -> rebuild the backtest report -> (if the crypto account's secrets exist)
+#   `status` and `plan --json` against the SEPARATE crypto paper account.
+# It NEVER runs `trade`. Results go to the `crypto-kit-results` branch.
+# The crypto account's keys are repo secrets CRYPTO_ALPACA_API_KEY_ID / CRYPTO_ALPACA_API_SECRET_KEY (not the stock keys).
+name: crypto-kit
+
+on:
+  push:
+    branches: [main]
+    paths: ["alpaca_crypto_kit/**", ".github/workflows/crypto-kit.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: alpaca_crypto_kit
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: python -m pip install -q -r requirements.txt
+
+      - name: Tests, data refresh, report, dry run
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.CRYPTO_ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.CRYPTO_ALPACA_API_SECRET_KEY }}
+        run: |
+          mkdir -p ../results
+          cp reports/BACKTEST_REPORT.md ../results/shipped_BACKTEST_REPORT.md
+          python -m pytest -q 2>&1 | tee ../results/01_pytest.txt
+          python -m alpacacrypto.cli fetch-data 2>&1 | tee ../results/02_fetch_data.txt
+          python -m alpacacrypto.cli research 2>&1 | tail -n 40 | tee ../results/03_research.txt
+          cp reports/BACKTEST_REPORT.md ../results/refreshed_BACKTEST_REPORT.md
+          python -m alpacacrypto.cli signal --no-refresh 2>&1 | tee ../results/04_signal.txt
+          if [ -n "$ALPACA_API_KEY_ID" ] && [ -n "$ALPACA_API_SECRET_KEY" ]; then
+            python -m alpacacrypto.cli status 2>&1 | tee ../results/05_status.txt
+            python -m alpacacrypto.cli plan --json --no-refresh 2>&1 | tee ../results/06_plan.json
+          else
+            echo "No crypto paper-account secrets yet: status and plan skipped." | tee ../results/05_status.txt
+          fi
+
+      - name: Save results to the crypto-kit-results branch
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B crypto-kit-results
+          git add -f results
+          git commit -m "Crypto kit results for ${GITHUB_SHA::7}" || echo "nothing to commit"
+          git push -f origin crypto-kit-results
