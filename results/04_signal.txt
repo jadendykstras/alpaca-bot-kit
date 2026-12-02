@@ -1,0 +1,3 @@
+Signal for the daily bar of 2026-12-01 (UTC). Target: 0.0% invested.
+  BTC   target 0.0% | score 0.00 | breakout 0/9 long | momentum flat (14d -8.1%, 28d -22.9%, 56d -30.3%, 112d -6.1%)
+  ETH   target 0.0% | score 0.00 | breakout 0/9 long | momentum flat (14d -8.8%, 28d -26.9%, 56d -38.4%, 112d -11.7%)

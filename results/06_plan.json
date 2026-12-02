@@ -1,0 +1,141 @@
+{
+  "bar_date": "2026-12-01",
+  "generated_at": "2026-12-02T04:17:15.571714+00:00",
+  "mode": "paper",
+  "account": {
+    "equity": 100000.0,
+    "bot_equity": 100000.0,
+    "buying_power": 100000.0,
+    "crypto_status": "ACTIVE"
+  },
+  "risk": {
+    "buys_allowed": true,
+    "flatten": false,
+    "blocked_buys": {},
+    "notes": [],
+    "drawdown": 0.0,
+    "day_change": 0.0
+  },
+  "coins": [
+    {
+      "symbol": "BTC",
+      "score": 0.0,
+      "vol": 0.429343084186676,
+      "target_weight": 0.0,
+      "current_weight": 0.0,
+      "new_weight": 0.0,
+      "bid": 59946.68,
+      "ask": 59967.8,
+      "why": "hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)",
+      "detail": {
+        "symbol": "BTC",
+        "date": "2026-12-01",
+        "close": 59626.54,
+        "score": 0.0,
+        "breakout": {
+          "models_long": "0/9",
+          "score": 0.0,
+          "models": {
+            "5d": {
+              "state": "flat"
+            },
+            "10d": {
+              "state": "flat"
+            },
+            "20d": {
+              "state": "flat"
+            },
+            "30d": {
+              "state": "flat"
+            },
+            "60d": {
+              "state": "flat"
+            },
+            "90d": {
+              "state": "flat"
+            },
+            "150d": {
+              "state": "flat"
+            },
+            "250d": {
+              "state": "flat"
+            },
+            "360d": {
+              "state": "flat"
+            }
+          }
+        },
+        "momentum": {
+          "state": "flat",
+          "returns": {
+            "14d": -0.08087547413654239,
+            "28d": -0.2290013183898575,
+            "56d": -0.30293780308270646,
+            "112d": -0.0614686357608597
+          }
+        }
+      }
+    },
+    {
+      "symbol": "ETH",
+      "score": 0.0,
+      "vol": 0.5053473224061563,
+      "target_weight": 0.0,
+      "current_weight": 0.0,
+      "new_weight": 0.0,
+      "bid": 1669.74,
+      "ask": 1670.1,
+      "why": "hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)",
+      "detail": {
+        "symbol": "ETH",
+        "date": "2026-12-01",
+        "close": 1661.6,
+        "score": 0.0,
+        "breakout": {
+          "models_long": "0/9",
+          "score": 0.0,
+          "models": {
+            "5d": {
+              "state": "flat"
+            },
+            "10d": {
+              "state": "flat"
+            },
+            "20d": {
+              "state": "flat"
+            },
+            "30d": {
+              "state": "flat"
+            },
+            "60d": {
+              "state": "flat"
+            },
+            "90d": {
+              "state": "flat"
+            },
+            "150d": {
+              "state": "flat"
+            },
+            "250d": {
+              "state": "flat"
+            },
+            "360d": {
+              "state": "flat"
+            }
+          }
+        },
+        "momentum": {
+          "state": "flat",
+          "returns": {
+            "14d": -0.08842037119329371,
+            "28d": -0.26854607244105577,
+            "56d": -0.3839720014236565,
+            "112d": -0.1165085711855035
+          }
+        }
+      }
+    }
+  ],
+  "orders": [],
+  "notes": []
+}
