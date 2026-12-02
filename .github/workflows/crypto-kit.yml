@@ -8,7 +8,7 @@ name: crypto-kit
 on:
   push:
     branches: [main]
-    paths: ["alpaca_crypto_kit/**", ".github/workflows/crypto-kit.yml"]
+    paths: ["alpaca_crypto_kit/**", "crypto_ops/**", ".github/workflows/crypto-kit.yml"]
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,7 @@ jobs:
           mkdir -p ../results
           cp reports/BACKTEST_REPORT.md ../results/shipped_BACKTEST_REPORT.md
           python -m pytest -q 2>&1 | tee ../results/01_pytest.txt
+          (cd .. && python -m unittest crypto_ops.test_roles) 2>&1 | tee ../results/01b_roles_tests.txt
           python -m alpacacrypto.cli fetch-data 2>&1 | tee ../results/02_fetch_data.txt
           python -m alpacacrypto.cli research 2>&1 | tail -n 40 | tee ../results/03_research.txt
           cp reports/BACKTEST_REPORT.md ../results/refreshed_BACKTEST_REPORT.md

@@ -1,0 +1,78 @@
+# Daily crypto desk (CLAUDE_CODE_PROMPT 2.md step 7): 00:05 UTC every day, on the SEPARATE crypto paper account.
+# Runs crypto_ops/roles.py: Analyst (signal) -> Risk officer (plan, GO/NO-GO) -> Trader (trade once, only on GO
+# and only when CRYPTO_TRADING is "on") -> Reporter (status + journal).
+#
+# CRYPTO_TRADING is "off" until the owner OKs the first trade: until then this is a daily dry run that sends nothing.
+# Turning it on is a one-line change below, made only with the owner's OK. Paper only: never --live, never --force.
+#
+# The kit's state/ (risk_state.json, last_run.json, journal.jsonl, KILL_SWITCH if any) and the daily notes are kept on
+# the `crypto-state` branch. A KILL_SWITCH file is restored and saved like everything else, never deleted.
+name: crypto-daily
+
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-daily
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the crypto kit
+        run: python -m pip install -q -r alpaca_crypto_kit/requirements.txt
+
+      - name: Restore state from the crypto-state branch
+        run: |
+          if git fetch -q origin crypto-state; then
+            git checkout FETCH_HEAD -- alpaca_crypto_kit/state || true
+            git checkout FETCH_HEAD -- crypto_ops/out || true
+            git reset -q
+          else
+            echo "No saved state yet: first run."
+          fi
+
+      - name: Run the four roles
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.CRYPTO_ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.CRYPTO_ALPACA_API_SECRET_KEY }}
+          CRYPTO_TRADING: "off"     # owner's OK needed before this becomes "on"
+        run: python -m crypto_ops.roles
+
+      - name: Show the daily note on the run page
+        if: always()
+        run: cat crypto_ops/out/latest.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save state to the crypto-state branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p alpaca_crypto_kit/state crypto_ops/out
+          SAVE="$(mktemp -d)"
+          mkdir -p "$SAVE/alpaca_crypto_kit" "$SAVE/crypto_ops"
+          cp -r alpaca_crypto_kit/state "$SAVE/alpaca_crypto_kit/"
+          cp -r crypto_ops/out "$SAVE/crypto_ops/"
+          cd "$SAVE"
+          git init -q
+          git symbolic-ref HEAD refs/heads/crypto-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q origin crypto-state; then git update-ref refs/heads/crypto-state FETCH_HEAD; fi
+          git add -A
+          git commit -q -m "Crypto desk state after run ${GITHUB_RUN_ID}" || echo "nothing changed"
+          git push -q origin HEAD:crypto-state
