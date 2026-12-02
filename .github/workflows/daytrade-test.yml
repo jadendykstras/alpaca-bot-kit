@@ -1,0 +1,52 @@
+# All-day and overnight bots (daytrade_track/IDEAS.md): downloads SPY/QQQ minute bars with the paper keys
+# (market data only), runs the tests, the kit's own M7 intraday gate (U1) and the U2/N1/N2 backtests, and saves
+# everything to the `daytrade-test-results` branch. Nothing here trades.
+name: daytrade-test
+
+on:
+  push:
+    branches: [main]
+    paths: ["daytrade_track/**", "tests/test_daytrade_rules.py", ".github/workflows/daytrade-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: python -m pip install -q -r requirements.txt alpaca-py
+
+      - name: Tests, data, U1 (kit M7 gate), U2/N1/N2 backtests
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_PAPER_TRADE: "true"
+        run: |
+          mkdir -p results
+          python -m pytest -q tests/test_daytrade_rules.py 2>&1 | tee results/01_tests.txt
+          python scripts/fetch_data.py --intraday 2>&1 | tee results/02_kit_fetch_intraday.txt
+          python -m alpacabot.cli gates --intraday-table data/intraday/SPY_sessions.csv 2>&1 | tee results/03_kit_gates_with_M7.txt
+          cp reports/gates_report.md results/kit_gates_report.md || true
+          python -m daytrade_track.fetch 2>&1 | tee results/04_fetch_minutes.txt
+          python -m daytrade_track.evaluate 2>&1 | tee results/05_evaluate.txt
+          cp reports/daytrade_report.md results/ || true
+
+      - name: Save results to the daytrade-test-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B daytrade-test-results
+          git add -f results
+          git commit -m "Day-trade test results for ${GITHUB_SHA::7}" || echo "nothing to commit"
+          git push -f origin daytrade-test-results
