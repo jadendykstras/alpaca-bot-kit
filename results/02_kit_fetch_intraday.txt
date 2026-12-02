@@ -1,0 +1,11 @@
+SPY: 2744 daily bars, last 2026-12-01
+QQQ: 2744 daily bars, last 2026-12-01
+IWM: 2744 daily bars, last 2026-12-01
+EFA: 2744 daily bars, last 2026-12-01
+EEM: 2744 daily bars, last 2026-12-01
+VNQ: 2744 daily bars, last 2026-12-01
+IEF: 2744 daily bars, last 2026-12-01
+TLT: 2744 daily bars, last 2026-12-01
+GLD: 2744 daily bars, last 2026-12-01
+DBC: 2744 daily bars, last 2026-12-01
+SPY: 2743 intraday sessions -> data/intraday/SPY_sessions.csv

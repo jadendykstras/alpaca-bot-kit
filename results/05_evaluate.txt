@@ -1,0 +1,4 @@
+U2: 30-minute opening range breakout (regular hours): OOS 1125 trades, avg net -0.0198%, t -1.17; suggested FAIL
+N1: overnight drift: OOS 328 trades, avg net -0.1052%, t -4.16; suggested FAIL
+N2: Asia reaction: OOS 56 trades, avg net -0.1003%, t -2.04; suggested FAIL
+report: /home/runner/work/alpaca-bot-kit/alpaca-bot-kit/reports/daytrade_report.md

@@ -1,0 +1,4 @@
+M3 Trend core: suggested PASS
+M6 RSI(2) satellite: suggested FAIL
+M7 Intraday momentum satellite: suggested FAIL
+report: reports/gates_report.md  (only a human can mark a module passed)
