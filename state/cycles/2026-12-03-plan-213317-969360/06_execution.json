@@ -1,0 +1,58 @@
+{
+  "data": {
+    "as_of": "2026-12-03",
+    "created_at": "2026-12-03T21:33:17.312333+00:00",
+    "cycle_id": "2026-12-03-plan-213317-969360",
+    "decision_bar": "2026-12-03",
+    "expected_positions": {
+      "DBC": 9.799764,
+      "SPY": 0.36678,
+      "VNQ": 7.112514
+    },
+    "orders": [
+      {
+        "client_order_id": "ab-2026-12-03-plan-213317-969360-DBC-buy",
+        "notional_est": 293.6,
+        "qty": 9.799764,
+        "reason": "rebalance 0.0% -> 2.9%",
+        "ref_price": 29.96,
+        "side": "buy",
+        "symbol": "DBC",
+        "time_in_force": "day",
+        "type": "market"
+      },
+      {
+        "client_order_id": "ab-2026-12-03-plan-213317-969360-SPY-buy",
+        "notional_est": 271.12,
+        "qty": 0.36678,
+        "reason": "rebalance 0.0% -> 2.7%",
+        "ref_price": 739.18,
+        "side": "buy",
+        "symbol": "SPY",
+        "time_in_force": "day",
+        "type": "market"
+      },
+      {
+        "client_order_id": "ab-2026-12-03-plan-213317-969360-VNQ-buy",
+        "notional_est": 680.81,
+        "qty": 7.112514,
+        "reason": "rebalance 0.0% -> 6.8%",
+        "ref_price": 95.72,
+        "side": "buy",
+        "symbol": "VNQ",
+        "time_in_force": "day",
+        "type": "market"
+      }
+    ],
+    "skipped": [],
+    "submitted_at": null
+  },
+  "reasons": [
+    "buy 9.799764 DBC (~$294): rebalance 0.0% -> 2.9%",
+    "buy 0.36678 SPY (~$271): rebalance 0.0% -> 2.7%",
+    "buy 7.112514 VNQ (~$681): rebalance 0.0% -> 6.8%"
+  ],
+  "status": "ok",
+  "step": "execution",
+  "summary": "planned 3 order(s) for the next session"
+}
