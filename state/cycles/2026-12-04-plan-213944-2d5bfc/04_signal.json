@@ -1,0 +1,169 @@
+{
+  "data": {
+    "details": {
+      "trend_core": {
+        "DBC": {
+          "base_weight": 0.0877,
+          "lookback_returns": {
+            "126": 0.0181,
+            "252": 0.3298,
+            "63": -0.0671
+          },
+          "price": 29.76,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 29.9887,
+          "vol": 0.1863,
+          "weight": 0.0
+        },
+        "EEM": {
+          "base_weight": 0.0507,
+          "lookback_returns": {
+            "126": -0.0798,
+            "252": 0.1094,
+            "63": -0.1393
+          },
+          "price": 59.13,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 63.6943,
+          "vol": 0.322,
+          "weight": 0.0
+        },
+        "EFA": {
+          "base_weight": 0.0957,
+          "lookback_returns": {
+            "126": 0.0088,
+            "252": 0.0993,
+            "63": -0.0627
+          },
+          "price": 101.56,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 102.6148,
+          "vol": 0.1706,
+          "weight": 0.0
+        },
+        "GLD": {
+          "base_weight": 0.0636,
+          "lookback_returns": {
+            "126": -0.1245,
+            "252": -0.1033,
+            "63": -0.1472
+          },
+          "price": 346.91,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 400.2071,
+          "vol": 0.2567,
+          "weight": 0.0
+        },
+        "IEF": {
+          "base_weight": 0.2466,
+          "lookback_returns": {
+            "126": -0.0092,
+            "252": -0.0247,
+            "63": -0.0048
+          },
+          "price": 90.88,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 91.6495,
+          "vol": 0.0662,
+          "weight": 0.0
+        },
+        "IWM": {
+          "base_weight": 0.0794,
+          "lookback_returns": {
+            "126": -0.0159,
+            "252": 0.1161,
+            "63": -0.0658
+          },
+          "price": 275.8,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 279.1459,
+          "vol": 0.2058,
+          "weight": 0.0
+        },
+        "QQQ": {
+          "base_weight": 0.0518,
+          "lookback_returns": {
+            "126": -0.0698,
+            "252": 0.0545,
+            "63": -0.0888
+          },
+          "price": 654.41,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 684.3339,
+          "vol": 0.3153,
+          "weight": 0.0
+        },
+        "SPY": {
+          "base_weight": 0.0816,
+          "lookback_returns": {
+            "126": -0.0078,
+            "252": 0.0761,
+            "63": -0.0523
+          },
+          "price": 728.08,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 732.4173,
+          "vol": 0.2001,
+          "weight": 0.0
+        },
+        "TLT": {
+          "base_weight": 0.1399,
+          "lookback_returns": {
+            "126": -0.0307,
+            "252": -0.053,
+            "63": -0.0086
+          },
+          "price": 80.51,
+          "reason": "below trend SMA -> flat",
+          "score": 0.0,
+          "trend_sma": 82.0791,
+          "vol": 0.1167,
+          "weight": 0.0
+        },
+        "VNQ": {
+          "base_weight": 0.103,
+          "lookback_returns": {
+            "126": 0.016,
+            "252": 0.112,
+            "63": 0.0152
+          },
+          "price": 96.64,
+          "reason": "3/3 lookbacks positive",
+          "score": 1.0,
+          "trend_sma": 93.9951,
+          "vol": 0.1585,
+          "weight": 0.103
+        }
+      }
+    },
+    "events": [],
+    "sleeves": {
+      "trend_core": {
+        "DBC": 0.0,
+        "EEM": 0.0,
+        "EFA": 0.0,
+        "GLD": 0.0,
+        "IEF": 0.0,
+        "IWM": 0.0,
+        "QQQ": 0.0,
+        "SPY": 0.0,
+        "TLT": 0.0,
+        "VNQ": 0.10304658286172953
+      }
+    }
+  },
+  "reasons": [
+    "trend core recomputed (scheduled weekly)"
+  ],
+  "status": "ok",
+  "step": "signal",
+  "summary": "1 sleeve(s) proposed"
+}

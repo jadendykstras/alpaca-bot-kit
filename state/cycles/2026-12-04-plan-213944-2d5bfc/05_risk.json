@@ -1,0 +1,44 @@
+{
+  "data": {
+    "approved": {
+      "DBC": 0.0,
+      "EEM": 0.0,
+      "EFA": 0.0,
+      "GLD": 0.0,
+      "IEF": 0.0,
+      "IWM": 0.0,
+      "QQQ": 0.0,
+      "SPY": 0.0,
+      "TLT": 0.0,
+      "VNQ": 0.10304658286172953
+    },
+    "by_sleeve": {
+      "trend_core": {
+        "DBC": 0.0,
+        "EEM": 0.0,
+        "EFA": 0.0,
+        "GLD": 0.0,
+        "IEF": 0.0,
+        "IWM": 0.0,
+        "QQQ": 0.0,
+        "SPY": 0.0,
+        "TLT": 0.0,
+        "VNQ": 0.10304658286172953
+      }
+    },
+    "current": {},
+    "equity": 10000.0,
+    "flags": {
+      "drawdown": 0.0,
+      "est_portfolio_vol": 0.0163,
+      "flatten": false,
+      "halt": false,
+      "no_new_risk": false,
+      "trip_kill": false
+    }
+  },
+  "reasons": [],
+  "status": "ok",
+  "step": "risk",
+  "summary": "approved gross exposure 10.3%"
+}

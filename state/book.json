@@ -1,18 +1,18 @@
 {
-  "core_last_rebalance": "2026-12-01",
+  "core_last_rebalance": "2026-12-04",
   "core_targets": {
-    "DBC": 0.02936009358184018,
+    "DBC": 0.0,
     "EEM": 0.0,
     "EFA": 0.0,
     "GLD": 0.0,
     "IEF": 0.0,
     "IWM": 0.0,
     "QQQ": 0.0,
-    "SPY": 0.027111669415850432,
+    "SPY": 0.0,
     "TLT": 0.0,
-    "VNQ": 0.06808099332927858
+    "VNQ": 0.10304658286172953
   },
-  "cycles_run": 2,
+  "cycles_run": 3,
   "peak_equity": 10000.0,
   "rsi2": {
     "open": {}
