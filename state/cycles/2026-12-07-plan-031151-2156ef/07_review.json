@@ -1,0 +1,11 @@
+{
+  "data": {
+    "book_committed": true,
+    "halted_steps": [],
+    "report": "reports/daily/2026-12-07_plan.md"
+  },
+  "reasons": [],
+  "status": "ok",
+  "step": "review",
+  "summary": "cycle complete; book committed"
+}
