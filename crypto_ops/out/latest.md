@@ -1,39 +1,46 @@
-# Crypto desk, 2026-12-09 16:59 UTC
+# Crypto desk, 2026-12-10 14:16 UTC
 
 Paper only. Trading switch: ON.
 
 ## Analyst
 
-Signal for the daily bar of 2026-12-08 (UTC): target 0% invested.
-- BTC: score 0.00. 0/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -20.9%, 28d -35.8%, 56d -43.1%, 112d -26.9%). Target 0.0% of the bot's money.
-- ETH: score 0.00. 0/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -14.9%, 28d -30.4%, 56d -42.8%, 112d -25.5%). Target 0.0% of the bot's money.
+Signal for the daily bar of 2026-12-09 (UTC): target 5% invested.
+- BTC: score 0.06. 1/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -16.5%, 28d -31.8%, 56d -38.2%, 112d -27.2%). Target 2.4% of the bot's money.
+  - 5d model is long; it switches off on a daily close below 46731.2.
+- ETH: score 0.06. 1/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -10.7%, 28d -26.5%, 56d -37.6%, 112d -32.9%). Target 2.3% of the bot's money.
+  - 5d model is long; it switches off on a daily close below 1419.05.
 
 ## Risk officer
 
-- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
-- BTC: hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
-- ETH: hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
+- GO: 2 order(s) checked (2 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- BTC: enter 0 -> 2.4%: score 0.06 (breakout 1/9 models long, momentum vote flat)
+- ETH: enter 0 -> 2.3%: score 0.06 (breakout 1/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-already executed for bar 2026-12-08 at 2026-12-09T11:02:28.826486+00:00; use --force to rerun
-Bar 2026-12-08 | mode paper | account $100,000.00 | bot equity $100,000.00
+buy BTC: sent (pending_new)
+buy ETH: sent (pending_new)
+Bar 2026-12-09 | mode paper | account $100,000.00 | bot equity $100,000.00
 Risk: drawdown 0.0%, today +0.0%, buys allowed
-  BTC   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
-  ETH   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
-Orders: none
+  BTC   enter 0 -> 2.4%: score 0.06 (breakout 1/9 models long, momentum vote flat)
+  ETH   enter 0 -> 2.3%: score 0.06 (breakout 1/9 models long, momentum vote flat)
+Order: buy BTC $2,396.98 limit 48402.8  id ack-20261209-BTC-buy  filled
+Order: buy ETH $2,311.91 limit 1474.68  id ack-20261209-ETH-buy  filled
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $100,000.00 | cash $100,000.00 | crypto status ACTIVE
+    Mode paper | equity $99,990.07 | cash $95,308.38 | crypto status ACTIVE
+      BTCUSD   qty 0.04939768  value $2,381.52  P&L $-0.80
+      ETHUSD   qty 1.56381739  value $2,300.17  P&L $2.59
     Risk state: peak $100,000.00, day start $100,000.00
-    Last run: {"bar_date": "2026-12-08", "executed_at": "2026-12-09T11:02:28.826486+00:00"}
-Last executed run: bar 2026-12-08, generated 2026-12-09T11:02:26.196911+00:00
+    Last run: {"bar_date": "2026-12-09", "executed_at": "2026-12-10T14:17:04.124740+00:00"}
+Last executed run: bar 2026-12-09, generated 2026-12-10T14:17:01.836571+00:00
   drawdown 0.0%, change today +0.0%, buys allowed
-  no orders that day
+  buy BTC: filled filled 0.049521484 @ 48227.33
+  buy ETH: filled filled 1.567736729 @ 1469.21
 
 Paper fills are more generous than real ones; a paper profit is not proof the strategy works.
