@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-11 14:52 UTC
+# Crypto desk, 2026-12-11 17:04 UTC
 
 Paper only. Trading switch: ON.
 
@@ -10,22 +10,20 @@ Signal for the daily bar of 2026-12-10 (UTC): target 0% invested.
 
 ## Risk officer
 
-- GO: 2 order(s) checked (0 buy, 2 sell); paper mode, crypto ACTIVE, within caps
-- BTC: exit 2.3% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
-- ETH: exit 2.2% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
+- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- BTC: hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
+- ETH: hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-sell BTC: sent (pending_new)
-sell ETH: sent (pending_new)
-Bar 2026-12-10 | mode paper | account $99,803.10 | bot equity $99,803.10
-Risk: drawdown -0.2%, today +0.0%, buys allowed
-  BTC   exit 2.3% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
-  ETH   exit 2.2% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
-Order: sell BTC 0.04939768 units limit 45729.5  id ack-20261210-BTC-sell  filled
-Order: sell ETH 1.56381739 units limit 1416.27  id ack-20261210-ETH-sell  filled
+already executed for bar 2026-12-10 at 2026-12-11T14:52:25.915930+00:00; use --force to rerun
+Bar 2026-12-10 | mode paper | account $99,787.74 | bot equity $99,787.74
+Risk: drawdown -0.2%, today -0.0%, buys allowed
+  BTC   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
+  ETH   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
+Orders: none
 ```
 
 ## Reporter
