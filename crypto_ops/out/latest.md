@@ -1,44 +1,42 @@
-# Crypto desk, 2026-12-10 18:33 UTC
+# Crypto desk, 2026-12-11 14:52 UTC
 
 Paper only. Trading switch: ON.
 
 ## Analyst
 
-Signal for the daily bar of 2026-12-09 (UTC): target 5% invested.
-- BTC: score 0.06. 1/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -16.5%, 28d -31.8%, 56d -38.2%, 112d -27.2%). Target 2.4% of the bot's money.
-  - 5d model is long; it switches off on a daily close below 46731.2.
-- ETH: score 0.06. 1/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -10.7%, 28d -26.5%, 56d -37.6%, 112d -32.9%). Target 2.3% of the bot's money.
-  - 5d model is long; it switches off on a daily close below 1419.05.
+Signal for the daily bar of 2026-12-10 (UTC): target 0% invested.
+- BTC: score 0.00. 0/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -22.5%, 28d -34.3%, 56d -42.9%, 112d -35.8%). Target 0.0% of the bot's money.
+- ETH: score 0.00. 0/9 breakout models are long; momentum vote is flat (0 of 4 lookbacks up: 14d -14.2%, 28d -28.2%, 56d -40.6%, 112d -37.8%). Target 0.0% of the bot's money.
 
 ## Risk officer
 
-- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
-- BTC: no trade: target 2.4% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-- ETH: no trade: target 2.3% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
+- GO: 2 order(s) checked (0 buy, 2 sell); paper mode, crypto ACTIVE, within caps
+- BTC: exit 2.3% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
+- ETH: exit 2.2% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-already executed for bar 2026-12-09 at 2026-12-10T14:17:04.124740+00:00; use --force to rerun
-Bar 2026-12-09 | mode paper | account $99,952.06 | bot equity $99,952.06
-Risk: drawdown -0.0%, today -0.0%, buys allowed
-  BTC   no trade: target 2.4% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-  ETH   no trade: target 2.3% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-Orders: none
+sell BTC: sent (pending_new)
+sell ETH: sent (pending_new)
+Bar 2026-12-10 | mode paper | account $99,803.10 | bot equity $99,803.10
+Risk: drawdown -0.2%, today +0.0%, buys allowed
+  BTC   exit 2.3% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
+  ETH   exit 2.2% -> 0: score 0.00 (breakout 0/9 models long, momentum vote flat)
+Order: sell BTC 0.04939768 units limit 45729.5  id ack-20261210-BTC-sell  filled
+Order: sell ETH 1.56381739 units limit 1416.27  id ack-20261210-ETH-sell  filled
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,952.06 | cash $95,308.38 | crypto status ACTIVE
-      BTCUSD   qty 0.04939768  value $2,342.81  P&L $-39.50
-      ETHUSD   qty 1.56381739  value $2,300.87  P&L $3.29
-    Risk state: peak $100,000.00, day start $100,000.00
-    Last run: {"bar_date": "2026-12-09", "executed_at": "2026-12-10T14:17:04.124740+00:00"}
-Last executed run: bar 2026-12-09, generated 2026-12-10T14:17:01.836571+00:00
-  drawdown 0.0%, change today +0.0%, buys allowed
-  buy BTC: filled filled 0.049521484 @ 48227.33
-  buy ETH: filled filled 1.567736729 @ 1469.21
+    Mode paper | equity $99,787.74 | cash $99,787.74 | crypto status ACTIVE
+    Risk state: peak $100,000.00, day start $99,803.10
+    Last run: {"bar_date": "2026-12-10", "executed_at": "2026-12-11T14:52:25.915930+00:00"}
+Last executed run: bar 2026-12-10, generated 2026-12-11T14:52:22.888509+00:00
+  drawdown -0.2%, change today +0.0%, buys allowed
+  sell BTC: filled filled 0.04939768 @ 45900.5
+  sell ETH: filled filled 1.563817387 @ 1421.658
 
 Paper fills are more generous than real ones; a paper profit is not proof the strategy works.
