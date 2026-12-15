@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-15 19:25 UTC
+# Crypto desk, 2026-12-15 20:51 UTC
 
 Paper only. Trading switch: ON.
 
@@ -18,6 +18,7 @@ Signal for the daily bar of 2026-12-14 (UTC): target 0% invested.
 
 Ran `trade` once (exit 0):
 ```
+already executed for bar 2026-12-14 at 2026-12-15T19:25:13.917334+00:00; use --force to rerun
 Bar 2026-12-14 | mode paper | account $99,787.74 | bot equity $99,787.74
 Risk: drawdown -0.2%, today +0.0%, buys allowed
   BTC   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
