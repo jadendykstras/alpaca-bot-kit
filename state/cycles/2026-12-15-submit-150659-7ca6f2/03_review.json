@@ -1,0 +1,13 @@
+{
+  "data": {
+    "book_committed": false,
+    "halted_steps": [
+      "execution"
+    ],
+    "report": "reports/daily/2026-12-15_submit.md"
+  },
+  "reasons": [],
+  "status": "warn",
+  "step": "review",
+  "summary": "HALTED at execution; book NOT committed"
+}

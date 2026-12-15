@@ -1,0 +1,9 @@
+{
+  "data": {},
+  "reasons": [
+    "re-run the plan cycle after the latest close"
+  ],
+  "status": "halt",
+  "step": "execution",
+  "summary": "plan is 6 days old: stale, not submitting"
+}
