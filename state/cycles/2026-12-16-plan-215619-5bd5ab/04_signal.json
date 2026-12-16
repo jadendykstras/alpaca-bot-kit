@@ -1,0 +1,26 @@
+{
+  "data": {
+    "details": {},
+    "events": [],
+    "sleeves": {
+      "trend_core": {
+        "DBC": 0.0,
+        "EEM": 0.0,
+        "EFA": 0.0,
+        "GLD": 0.0,
+        "IEF": 0.0,
+        "IWM": 0.0,
+        "QQQ": 0.0,
+        "SPY": 0.0,
+        "TLT": 0.0,
+        "VNQ": 0.10304658286172953
+      }
+    }
+  },
+  "reasons": [
+    "trend core held from 2026-12-04 (next weekly rebalance pending)"
+  ],
+  "status": "ok",
+  "step": "signal",
+  "summary": "1 sleeve(s) proposed"
+}
