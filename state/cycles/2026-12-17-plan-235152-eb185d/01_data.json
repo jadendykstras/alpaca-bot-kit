@@ -1,0 +1,24 @@
+{
+  "data": {
+    "decision_bar": "2026-12-17",
+    "issues": [],
+    "last_dates": {
+      "DBC": "2026-12-17",
+      "EEM": "2026-12-17",
+      "EFA": "2026-12-17",
+      "GLD": "2026-12-17",
+      "IEF": "2026-12-17",
+      "IWM": "2026-12-17",
+      "QQQ": "2026-12-17",
+      "SPY": "2026-12-17",
+      "TLT": "2026-12-17",
+      "VNQ": "2026-12-17"
+    },
+    "n_aligned_days": 2756,
+    "ok": true
+  },
+  "reasons": [],
+  "status": "ok",
+  "step": "data",
+  "summary": "10 symbols valid through 2026-12-17"
+}
