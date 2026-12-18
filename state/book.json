@@ -1,5 +1,5 @@
 {
-  "core_last_rebalance": "2026-12-04",
+  "core_last_rebalance": "2026-12-18",
   "core_targets": {
     "DBC": 0.0,
     "EEM": 0.0,
@@ -10,9 +10,9 @@
     "QQQ": 0.0,
     "SPY": 0.0,
     "TLT": 0.0,
-    "VNQ": 0.10304658286172953
+    "VNQ": 0.10457044948370489
   },
-  "cycles_run": 8,
+  "cycles_run": 9,
   "peak_equity": 10000.0,
   "rsi2": {
     "open": {}

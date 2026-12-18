@@ -1,0 +1,32 @@
+{
+  "data": {
+    "as_of": "2026-12-18",
+    "created_at": "2026-12-18T23:53:00.301154+00:00",
+    "cycle_id": "2026-12-18-plan-235300-fa56e0",
+    "decision_bar": "2026-12-18",
+    "expected_positions": {
+      "VNQ": 10.897295
+    },
+    "orders": [
+      {
+        "client_order_id": "ab-2026-12-18-plan-235300-fa56e0-VNQ-buy",
+        "notional_est": 1045.7,
+        "qty": 10.897295,
+        "reason": "rebalance 0.0% -> 10.5%",
+        "ref_price": 95.96,
+        "side": "buy",
+        "symbol": "VNQ",
+        "time_in_force": "day",
+        "type": "market"
+      }
+    ],
+    "skipped": [],
+    "submitted_at": null
+  },
+  "reasons": [
+    "buy 10.897295 VNQ (~$1046): rebalance 0.0% -> 10.5%"
+  ],
+  "status": "ok",
+  "step": "execution",
+  "summary": "planned 1 order(s) for the next session"
+}

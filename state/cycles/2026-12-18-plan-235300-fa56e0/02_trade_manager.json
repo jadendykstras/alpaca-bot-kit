@@ -1,0 +1,21 @@
+{
+  "data": {
+    "account": {
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "last_equity": 10000.0
+    },
+    "peak_equity": 10000.0,
+    "positions": {},
+    "reconciliation": {
+      "breaks": [],
+      "max_break_pct": 0.0
+    }
+  },
+  "reasons": [
+    "first cycle: no expected positions yet; adopting broker positions"
+  ],
+  "status": "ok",
+  "step": "trade_manager",
+  "summary": "equity 10000.00, 0 positions, 0 breaks"
+}
