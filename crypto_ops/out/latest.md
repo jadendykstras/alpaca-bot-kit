@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-19 04:55 UTC
+# Crypto desk, 2026-12-19 06:53 UTC
 
 Paper only. Trading switch: ON.
 
@@ -12,27 +12,27 @@ Signal for the daily bar of 2026-12-18 (UTC): target 5% invested.
 
 ## Risk officer
 
-- GO: 1 order(s) checked (1 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
 - BTC: hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
-- ETH: enter 0 -> 4.6%: score 0.11 (breakout 2/9 models long, momentum vote flat)
+- ETH: no trade: target 4.6% vs 4.6% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-buy ETH: sent (pending_new)
-Bar 2026-12-18 | mode paper | account $99,787.74 | bot equity $99,787.74
+already executed for bar 2026-12-18 at 2026-12-19T04:55:14.301094+00:00; use --force to rerun
+Bar 2026-12-18 | mode paper | account $99,800.89 | bot equity $99,800.89
 Risk: drawdown -0.2%, today +0.0%, buys allowed
   BTC   hold at 0.0%: score 0.00 (breakout 0/9 models long, momentum vote flat)
-  ETH   enter 0 -> 4.6%: score 0.11 (breakout 2/9 models long, momentum vote flat)
-Order: buy ETH $4,558.99 limit 1562.28  id ack-20261218-ETH-buy  filled
+  ETH   no trade: target 4.6% vs 4.6% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
+Orders: none
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,772.87 | cash $95,245.78 | crypto status ACTIVE
-      ETHUSD   qty 2.91086906  value $4,527.09  P&L $-3.52
+    Mode paper | equity $99,800.89 | cash $95,245.78 | crypto status ACTIVE
+      ETHUSD   qty 2.91086906  value $4,555.11  P&L $24.50
     Risk state: peak $100,000.00, day start $99,787.74
     Last run: {"bar_date": "2026-12-18", "executed_at": "2026-12-19T04:55:14.301094+00:00"}
 Last executed run: bar 2026-12-18, generated 2026-12-19T04:55:11.284494+00:00
