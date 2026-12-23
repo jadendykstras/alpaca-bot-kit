@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-23 05:48 UTC
+# Crypto desk, 2026-12-23 07:46 UTC
 
 Paper only. Trading switch: ON.
 
@@ -13,28 +13,28 @@ Signal for the daily bar of 2026-12-22 (UTC): target 7% invested.
 
 ## Risk officer
 
-- GO: 1 order(s) checked (1 buy, 0 sell); paper mode, crypto ACTIVE, within caps
-- BTC: enter 0 -> 4.7%: score 0.11 (breakout 2/9 models long, momentum vote flat)
+- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- BTC: no trade: target 4.7% vs 4.7% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
 - ETH: no trade: target 2.3% vs 2.4% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-buy BTC: sent (pending_new)
-Bar 2026-12-22 | mode paper | account $99,491.76 | bot equity $99,491.76
-Risk: drawdown -0.5%, today +0.0%, buys allowed
-  BTC   enter 0 -> 4.7%: score 0.11 (breakout 2/9 models long, momentum vote flat)
+already executed for bar 2026-12-22 at 2026-12-23T05:48:46.657753+00:00; use --force to rerun
+Bar 2026-12-22 | mode paper | account $99,491.12 | bot equity $99,491.12
+Risk: drawdown -0.5%, today -0.0%, buys allowed
+  BTC   no trade: target 4.7% vs 4.7% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
   ETH   no trade: target 2.3% vs 2.4% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-Order: buy BTC $4,660.53 limit 47285.3  id ack-20261222-BTC-buy  filled
+Orders: none
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,476.72 | cash $92,488.93 | crypto status ACTIVE
-      BTCUSD   qty 0.09831560  value $4,627.73  P&L $-3.44
-      ETHUSD   qty 1.55409741  value $2,360.05  P&L $-58.81
+    Mode paper | equity $99,491.12 | cash $92,488.93 | crypto status ACTIVE
+      BTCUSD   qty 0.09831560  value $4,638.87  P&L $7.70
+      ETHUSD   qty 1.55409741  value $2,363.32  P&L $-55.55
     Risk state: peak $100,000.00, day start $99,491.76
     Last run: {"bar_date": "2026-12-22", "executed_at": "2026-12-23T05:48:46.657753+00:00"}
 Last executed run: bar 2026-12-22, generated 2026-12-23T05:48:43.760886+00:00
