@@ -1,0 +1,20 @@
+{
+  "data": {
+    "above_sma": false,
+    "benchmark": "SPY",
+    "label": "caution",
+    "reasons": [
+      "SPY below its 200-day SMA (728.70 vs 732.17)",
+      "20-day realized vol 21.1% (normal; threshold 30%)"
+    ],
+    "satellite_mult": 0.5,
+    "vol": 0.2111
+  },
+  "reasons": [
+    "SPY below its 200-day SMA (728.70 vs 732.17)",
+    "20-day realized vol 21.1% (normal; threshold 30%)"
+  ],
+  "status": "ok",
+  "step": "regime",
+  "summary": "regime: caution"
+}
