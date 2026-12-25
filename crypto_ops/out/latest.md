@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-25 05:43 UTC
+# Crypto desk, 2026-12-25 08:01 UTC
 
 Paper only. Trading switch: ON.
 
@@ -14,28 +14,28 @@ Signal for the daily bar of 2026-12-24 (UTC): target 9% invested.
 
 ## Risk officer
 
-- GO: 1 order(s) checked (1 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
 - BTC: no trade: target 4.6% vs 4.9% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
-- ETH: resize 2.5% -> 4.5%: score 0.11 (breakout 2/9 models long, momentum vote flat)
+- ETH: no trade: target 4.5% vs 4.5% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-buy ETH: sent (pending_new)
-Bar 2026-12-24 | mode paper | account $99,824.20 | bot equity $99,824.20
+already executed for bar 2026-12-24 at 2026-12-25T05:43:57.114803+00:00; use --force to rerun
+Bar 2026-12-24 | mode paper | account $99,834.77 | bot equity $99,834.77
 Risk: drawdown -0.2%, today +0.0%, buys allowed
   BTC   no trade: target 4.6% vs 4.9% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
-  ETH   resize 2.5% -> 4.5%: score 0.11 (breakout 2/9 models long, momentum vote flat)
-Order: buy ETH $2,071.06 limit 1581.4  id ack-20261224-ETH-buy  filled
+  ETH   no trade: target 4.5% vs 4.5% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
+Orders: none
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,817.41 | cash $90,425.45 | crypto status ACTIVE
-      BTCUSD   qty 0.09831560  value $4,888.57  P&L $257.39
-      ETHUSD   qty 2.86046035  value $4,503.39  P&L $26.21
+    Mode paper | equity $99,834.77 | cash $90,425.45 | crypto status ACTIVE
+      BTCUSD   qty 0.09831560  value $4,886.36  P&L $255.18
+      ETHUSD   qty 2.86046035  value $4,522.96  P&L $45.77
     Risk state: peak $100,000.00, day start $99,824.20
     Last run: {"bar_date": "2026-12-24", "executed_at": "2026-12-25T05:43:57.114803+00:00"}
 Last executed run: bar 2026-12-24, generated 2026-12-25T05:43:54.188667+00:00
