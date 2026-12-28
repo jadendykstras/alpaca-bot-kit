@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-24",
-  "created_at": "2026-12-25T00:42:18.517157+00:00",
-  "cycle_id": "2026-12-24-plan-004218-0c52a6",
-  "decision_bar": "2026-12-24",
+  "as_of": "2026-12-28",
+  "created_at": "2026-12-28T23:31:51.884315+00:00",
+  "cycle_id": "2026-12-28-plan-233151-10b537",
+  "decision_bar": "2026-12-28",
   "expected_positions": {
-    "VNQ": 10.6661
+    "VNQ": 10.66175
   },
   "orders": [
     {
-      "client_order_id": "ab-2026-12-24-plan-004218-0c52a6-VNQ-buy",
+      "client_order_id": "ab-2026-12-28-plan-233151-10b537-VNQ-buy",
       "notional_est": 1045.7,
-      "qty": 10.6661,
+      "qty": 10.66175,
       "reason": "rebalance 0.0% -> 10.5%",
-      "ref_price": 98.04,
+      "ref_price": 98.08,
       "side": "buy",
       "symbol": "VNQ",
       "time_in_force": "day",

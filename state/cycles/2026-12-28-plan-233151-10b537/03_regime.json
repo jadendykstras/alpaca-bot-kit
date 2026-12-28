@@ -1,0 +1,20 @@
+{
+  "data": {
+    "above_sma": true,
+    "benchmark": "SPY",
+    "label": "risk_on",
+    "reasons": [
+      "SPY above its 200-day SMA (738.58 vs 733.25)",
+      "20-day realized vol 20.6% (normal; threshold 30%)"
+    ],
+    "satellite_mult": 1.0,
+    "vol": 0.2056
+  },
+  "reasons": [
+    "SPY above its 200-day SMA (738.58 vs 733.25)",
+    "20-day realized vol 20.6% (normal; threshold 30%)"
+  ],
+  "status": "ok",
+  "step": "regime",
+  "summary": "regime: risk_on"
+}
