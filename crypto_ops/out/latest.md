@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-29 08:48 UTC
+# Crypto desk, 2026-12-29 11:18 UTC
 
 Paper only. Trading switch: ON.
 
@@ -15,26 +15,26 @@ Signal for the daily bar of 2026-12-28 (UTC): target 7% invested.
 
 - GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
 - BTC: no trade: target 2.3% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-- ETH: no trade: target 4.5% vs 4.5% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
+- ETH: no trade: target 4.5% vs 4.4% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
 already executed for bar 2026-12-28 at 2026-12-29T06:55:52.585242+00:00; use --force to rerun
-Bar 2026-12-28 | mode paper | account $99,677.83 | bot equity $99,677.83
-Risk: drawdown -0.3%, today -0.1%, buys allowed
+Bar 2026-12-28 | mode paper | account $99,620.41 | bot equity $99,620.41
+Risk: drawdown -0.4%, today -0.1%, buys allowed
   BTC   no trade: target 2.3% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
-  ETH   no trade: target 4.5% vs 4.5% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
+  ETH   no trade: target 4.5% vs 4.4% is inside the trading band; score 0.11 (breakout 2/9 models long, momentum vote flat)
 Orders: none
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,677.83 | cash $92,935.81 | crypto status ACTIVE
-      BTCUSD   qty 0.04687092  value $2,283.16  P&L $75.29
-      ETHUSD   qty 2.86173294  value $4,458.87  P&L $-14.53
+    Mode paper | equity $99,620.41 | cash $92,935.81 | crypto status ACTIVE
+      BTCUSD   qty 0.04687092  value $2,259.52  P&L $51.66
+      ETHUSD   qty 2.86173294  value $4,425.08  P&L $-48.32
     Risk state: peak $100,017.10, day start $99,747.80
     Last run: {"bar_date": "2026-12-28", "executed_at": "2026-12-29T06:55:52.585242+00:00"}
 Last executed run: bar 2026-12-28, generated 2026-12-29T06:55:49.610746+00:00
