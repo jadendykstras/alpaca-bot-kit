@@ -1,4 +1,4 @@
-# Crypto desk, 2026-12-31 06:00 UTC
+# Crypto desk, 2026-12-31 08:32 UTC
 
 Paper only. Trading switch: ON.
 
@@ -16,30 +16,28 @@ Signal for the daily bar of 2026-12-30 (UTC): target 14% invested.
 
 ## Risk officer
 
-- GO: 2 order(s) checked (2 buy, 0 sell); paper mode, crypto ACTIVE, within caps
-- BTC: resize 2.4% -> 6.8%: score 0.17 (breakout 3/9 models long, momentum vote flat)
-- ETH: resize 2.4% -> 6.7%: score 0.17 (breakout 3/9 models long, momentum vote flat)
+- GO: 0 order(s) checked (0 buy, 0 sell); paper mode, crypto ACTIVE, within caps
+- BTC: no trade: target 6.8% vs 6.8% is inside the trading band; score 0.17 (breakout 3/9 models long, momentum vote flat)
+- ETH: no trade: target 6.7% vs 6.6% is inside the trading band; score 0.17 (breakout 3/9 models long, momentum vote flat)
 
 ## Trader
 
 Ran `trade` once (exit 0):
 ```
-buy BTC: sent (pending_new)
-buy ETH: sent (pending_new)
-Bar 2026-12-30 | mode paper | account $99,942.89 | bot equity $99,942.89
-Risk: drawdown -0.1%, today +0.0%, buys allowed
-  BTC   resize 2.4% -> 6.8%: score 0.17 (breakout 3/9 models long, momentum vote flat)
-  ETH   resize 2.4% -> 6.7%: score 0.17 (breakout 3/9 models long, momentum vote flat)
-Order: buy BTC $4,434.38 limit 51573.3  id ack-20261230-BTC-buy  filled
-Order: buy ETH $4,333.44 limit 1659.78  id ack-20261230-ETH-buy  filled
+already executed for bar 2026-12-30 at 2026-12-31T06:00:07.921252+00:00; use --force to rerun
+Bar 2026-12-30 | mode paper | account $99,842.03 | bot equity $99,842.03
+Risk: drawdown -0.2%, today -0.1%, buys allowed
+  BTC   no trade: target 6.8% vs 6.8% is inside the trading band; score 0.17 (breakout 3/9 models long, momentum vote flat)
+  ETH   no trade: target 6.7% vs 6.6% is inside the trading band; score 0.17 (breakout 3/9 models long, momentum vote flat)
+Orders: none
 ```
 
 ## Reporter
 
 Account (status):
-    Mode paper | equity $99,897.07 | cash $86,442.37 | crypto status ACTIVE
-      BTCUSD   qty 0.13263806  value $6,795.03  P&L $178.61
-      ETHUSD   qty 4.03678581  value $6,659.67  P&L $109.84
+    Mode paper | equity $99,842.03 | cash $86,442.37 | crypto status ACTIVE
+      BTCUSD   qty 0.13263806  value $6,774.90  P&L $158.48
+      ETHUSD   qty 4.03678581  value $6,624.76  P&L $85.59
     Risk state: peak $100,017.10, day start $99,942.89
     Last run: {"bar_date": "2026-12-30", "executed_at": "2026-12-31T06:00:07.921252+00:00"}
 Last executed run: bar 2026-12-30, generated 2026-12-31T06:00:05.209734+00:00
