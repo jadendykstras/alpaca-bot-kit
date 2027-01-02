@@ -1,4 +1,4 @@
-# Crypto desk, 2027-01-02 08:23 UTC
+# Crypto desk, 2027-01-02 10:36 UTC
 
 Paper only. Trading switch: ON.
 
@@ -21,8 +21,8 @@ Signal for the daily bar of 2027-01-01 (UTC): target 4% invested.
 Ran `trade` once (exit 0):
 ```
 already executed for bar 2027-01-01 at 2027-01-02T05:52:08.198692+00:00; use --force to rerun
-Bar 2027-01-01 | mode paper | account $98,775.76 | bot equity $98,775.76
-Risk: drawdown -1.2%, today -0.0%, buys allowed
+Bar 2027-01-01 | mode paper | account $98,790.06 | bot equity $98,790.06
+Risk: drawdown -1.2%, today +0.0%, buys allowed
   BTC   no trade: target 2.3% vs 2.3% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
   ETH   no trade: target 2.2% vs 2.2% is inside the trading band; score 0.06 (breakout 1/9 models long, momentum vote flat)
 Orders: none
@@ -31,9 +31,9 @@ Orders: none
 ## Reporter
 
 Account (status):
-    Mode paper | equity $98,775.76 | cash $94,328.34 | crypto status ACTIVE
-      BTCUSD   qty 0.04777239  value $2,240.78  P&L $-142.60
-      ETHUSD   qty 1.45014063  value $2,206.65  P&L $-142.65
+    Mode paper | equity $98,790.06 | cash $94,328.34 | crypto status ACTIVE
+      BTCUSD   qty 0.04777239  value $2,251.71  P&L $-131.67
+      ETHUSD   qty 1.45014063  value $2,210.01  P&L $-139.28
     Risk state: peak $100,017.10, day start $98,789.59
     Last run: {"bar_date": "2027-01-01", "executed_at": "2027-01-02T05:52:08.198692+00:00"}
 Last executed run: bar 2027-01-01, generated 2027-01-02T05:52:05.814013+00:00
